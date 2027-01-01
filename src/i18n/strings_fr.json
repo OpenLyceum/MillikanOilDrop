@@ -1,27 +1,160 @@
 {
-  "title": "Modèle de Simulation",
+  "title": "Goutte d'huile de Millikan",
   "screens": {
-    "sim": "Simulation"
+    "terminalSpeed": "Vitesse limite",
+    "suspend": "Suspendre",
+    "quantization": "Quantification"
+  },
+  "common": {
+    "dropPattern": "Goutte {{number}}",
+    "nextDrop": "Autre goutte",
+    "radius": "Rayon",
+    "netWeight": "Poids moins poussée",
+    "speed": "Vitesse",
+    "millimeters": "mm",
+    "secondsPattern": "{{value}} s",
+    "lengthPattern": "{{value}} mm",
+    "speedPattern": "{{value}} mm/s",
+    "radiusPattern": "{{value}} µm",
+    "forcePattern": "{{value}} fN",
+    "chargePattern": "{{value}} × 10⁻¹⁹ C"
+  },
+  "terminalSpeed": {
+    "startLine": "Ligne de départ",
+    "stopLine": "Ligne d'arrivée",
+    "timeTheFall": "Chronométrer la chute",
+    "timeInstructions": "Lancez, puis appuyez sur le bouton quand la goutte franchit chaque ligne.",
+    "startStopwatch": "Démarrer le chrono",
+    "stopStopwatch": "Arrêter le chrono",
+    "releaseAgain": "Relâcher",
+    "findTheRadius": "Trouver le rayon",
+    "radiusInstructions": "Changez le rayon jusqu'à l'équilibre des deux forces.",
+    "checkRadius": "Vérifier le rayon",
+    "stopwatch": "Chronomètre",
+    "lineDistance": "Distance entre les lignes",
+    "forcesPattern": "Forces sur une goutte de {{radius}} µm de rayon",
+    "drag": "Traînée à la vitesse mesurée",
+    "badTimingPattern": "La goutte est tombée de {{distance}} mm pendant la mesure, mais les lignes sont distantes de {{lines}} mm. Relâchez-la et appuyez exactement aux lignes.",
+    "weightWins": "Pas encore. Avec ce rayon, le poids l'emporte sur la traînée, et la goutte tomberait plus vite. Essayez un rayon plus petit.",
+    "dragWins": "Pas encore. Avec ce rayon, la traînée est trop forte, et la goutte tomberait plus lentement. Essayez un rayon plus grand.",
+    "balancedPattern": "Les forces s'équilibrent. Une goutte qui tombe à {{speed}} mm/s a un rayon d'environ {{radius}} µm."
+  },
+  "suspend": {
+    "voltage": "Tension",
+    "voltagePattern": "{{value}} V",
+    "topPlate": "Plaque du haut",
+    "positive": "positive",
+    "negative": "négative",
+    "showForces": "Afficher les forces",
+    "electricForce": "Force électrique",
+    "dropCharge": "Charge de la goutte",
+    "check": "Vérifier",
+    "instructions": "Lancez et maintenez la goutte immobile. Choisissez ensuite le signe de sa charge.",
+    "measurements": "Mesures",
+    "downPattern": "{{value}} mm/s vers le bas",
+    "upPattern": "{{value}} mm/s vers le haut",
+    "atPlate": "posée sur une plaque",
+    "chargesFound": "Charges trouvées",
+    "formula": "Charge = (poids − poussée) × distance des plaques ÷ tension",
+    "plateDistance": "Distance entre les plaques",
+    "noVoltage": "Il n'y a pas encore de force électrique. Augmentez la tension.",
+    "falling": "La goutte est entraînée vers le bas. La force électrique pointe-t-elle vers le haut, et est-elle assez forte ?",
+    "rising": "La goutte est entraînée vers le haut. La force électrique est plus forte que nécessaire.",
+    "wrongSign": "La goutte est immobile, mais elle a l'autre signe. Les charges opposées s'attirent : quelle plaque la tire vers le haut ?",
+    "correctPattern": "Exact. La goutte est immobile et sa charge est {{charge}}."
+  },
+  "quantization": {
+    "measureDrops": "Mesurer 5 gouttes",
+    "spacing": "Écart des lignes",
+    "correction": "Corriger les petites gouttes",
+    "checkSpacing": "Vérifier l'écart",
+    "testNewDrop": "Tester une autre goutte",
+    "instructions": "Mesurez au moins 10 gouttes. Trouvez ensuite le plus grand écart qui place chaque charge sur une ligne.",
+    "chargeTitle": "Valeur de la charge (10⁻¹⁹ C)",
+    "offsetTitle": "Distance à la ligne la plus proche (fraction de l'écart)",
+    "dropNumber": "Numéro de la goutte",
+    "multiplePattern": "{{number}} ×",
+    "missesPattern": "{{misses}} charges sur {{count}} manquent les lignes, nettement plus que leur barre d'erreur. Essayez un autre écart.",
+    "tooSmall": "Les charges tombent sur ces lignes, mais un écart plus grand convient aussi. Y a-t-il des lignes sans goutte ? Cherchez le plus grand écart possible.",
+    "fitsPattern": "Les charges tombent sur les lignes, et aucun écart plus grand ne convient. Chaque charge est un multiple d'environ {{spacing}} × 10⁻¹⁹ C. La valeur admise de la charge élémentaire est {{accepted}} × 10⁻¹⁹ C.",
+    "uncorrectedPattern": "{{misses}} charges sur {{count}} manquent les lignes. Sans la correction, toutes les charges sont trop grandes, surtout pour les petites gouttes. Activez-la et réessayez.",
+    "agreesPattern": "La nouvelle goutte a {{charge}} × 10⁻¹⁹ C. Cela s'accorde avec {{multiple}} × {{spacing}} = {{line}}.",
+    "disagreesPattern": "La nouvelle goutte a {{charge}} × 10⁻¹⁹ C. La ligne la plus proche, {{multiple}} × {{spacing}} = {{line}}, est trop éloignée.",
+    "meaninglessPattern": "La nouvelle goutte a {{charge}} × 10⁻¹⁹ C et se trouve près d'une ligne, mais avec des lignes si serrées, ce serait le cas de toute charge."
   },
   "a11y": {
-    "sim": {
+    "common": {
+      "resetAllHelp": "Remet cet écran dans son état initial.",
+      "resetAll": "Écran réinitialisé.",
+      "timePattern": "{{time}} s.",
+      "depthPattern": "La goutte est à {{depth}} mm sous la plaque du haut.",
+      "nextDropHelp": "Fait entrer une autre goutte.",
+      "nextDropResponsePattern": "La goutte {{number}} est prête."
+    },
+    "terminalSpeed": {
       "screenSummary": {
-        "playArea": "La zone de jeu affiche le contenu principal de la simulation.",
-        "controlArea": "La zone de contrôle comporte un bouton Tout réinitialiser qui ramène la simulation à son état initial.",
-        "interactionHint": "Explorez la simulation en interagissant avec ses commandes."
+        "playArea": "La zone de jeu montre une goutte d'huile entre deux plaques, avec une ligne de départ à 1.5 mm et une ligne d'arrivée à 3.5 mm sous la plaque du haut, les mesures et des barres pour les deux forces sur une goutte.",
+        "controlArea": "La zone de contrôle comporte un bouton de chronomètre, un bouton pour relâcher la goutte, un rayon à essayer et un bouton pour le vérifier.",
+        "interactionHint": "Lancez, chronométrez la goutte entre les lignes, puis trouvez le rayon qui équilibre les forces."
       },
-      "currentDetails": "La simulation est dans son état initial.",
+      "currentDetailsPattern": "Goutte {{number}}. {{depth}} {{timing}} Le rayon essayé est {{radius}} µm. {{result}}",
+      "notTimed": "La chute n'a pas été chronométrée.",
+      "timing": "Le chronomètre tourne.",
+      "timedPattern": "La chute a duré {{duration}} s, soit une vitesse de {{speed}} mm/s. Le poids moins la poussée vaut {{weight}} fN et la traînée {{drag}} fN.",
       "controls": {
-        "exampleControl": "Contrôle d'exemple",
-        "resetAllHelp": "Ramène la simulation à son état initial."
+        "stopwatchHelp": "Appuyez quand la goutte franchit la ligne de départ, puis à la ligne d'arrivée.",
+        "releaseHelp": "Replace la même goutte en haut et remet le chronomètre à zéro.",
+        "radiusHelp": "Règle le rayon pour lequel les deux forces sont calculées.",
+        "checkHelp": "Dit si les forces s'équilibrent pour ce rayon. Chronométrez d'abord la chute."
       },
       "responses": {
-        "resetAll": "La simulation a été réinitialisée à son état initial."
+        "started": "Chronomètre démarré.",
+        "stoppedPattern": "Chronomètre arrêté à {{duration}} s. La vitesse est {{speed}} mm/s.",
+        "nothingTimed": "Chronomètre arrêté. Aucun temps ne s'est écoulé.",
+        "released": "La goutte est de nouveau en haut. Le chronomètre est à zéro.",
+        "atStartLine": "La goutte est à la ligne de départ.",
+        "atStopLine": "La goutte est à la ligne d'arrivée.",
+        "landed": "La goutte a atteint la plaque du bas."
+      }
+    },
+    "suspend": {
+      "screenSummary": {
+        "playArea": "La zone de jeu montre une goutte d'huile chargée entre deux plaques, son rayon, son poids et sa vitesse, et la liste des charges trouvées.",
+        "controlArea": "La zone de contrôle comporte la tension, le signe de la plaque du haut, une option pour afficher les forces et le choix du signe de la charge de la goutte.",
+        "interactionHint": "Réglez la tension et la plaque du haut jusqu'à ce que la vitesse de la goutte soit presque nulle."
+      },
+      "currentDetailsPattern": "La goutte {{number}} a un rayon de {{radius}} µm. La tension est de {{voltage}} V et la plaque du haut est {{topPlate}}. {{depth}} Sa vitesse : {{speed}}. {{result}}",
+      "controls": {
+        "voltageHelp": "Règle la tension entre les plaques.",
+        "topPlateHelp": "Inverse le champ électrique entre les plaques.",
+        "showForcesHelp": "Dessine des flèches pour le poids moins la poussée et pour la force électrique.",
+        "dropChargeHelp": "Votre réponse sur le signe de la charge.",
+        "checkHelp": "Vérifie que la goutte est immobile et que le signe choisi est le bon."
+      }
+    },
+    "quantization": {
+      "screenSummary": {
+        "playArea": "La zone de jeu montre un graphique des charges des gouttes mesurées avec des lignes régulièrement espacées, et un autre de la distance de chaque charge à la ligne la plus proche.",
+        "controlArea": "La zone de contrôle comporte un bouton pour mesurer des gouttes, l'écart des lignes, une correction pour les petites gouttes et des boutons pour vérifier l'écart et le tester sur une autre goutte.",
+        "interactionHint": "Mesurez au moins 10 gouttes et cherchez le plus grand nombre dont chaque charge est un multiple."
+      },
+      "currentDetailsPattern": "Gouttes mesurées : {{count}}. Les lignes sont espacées de {{spacing}} × 10⁻¹⁹ C. {{result}}",
+      "chargeListPattern": "Charges des gouttes, en unités de 10⁻¹⁹ C : {{charges}}.",
+      "noCharges": "Aucune goutte n'a été mesurée.",
+      "chargeWithErrorPattern": "{{charge}} ± {{uncertainty}}",
+      "controls": {
+        "measureHelp": "Chronomètre et suspend cinq gouttes de plus à votre place.",
+        "spacingHelp": "Règle la distance entre les lignes, en unités de 10⁻¹⁹ C.",
+        "correctionHelp": "Tient compte de la traînée plus faible sur les gouttes qui glissent entre les molécules d'air.",
+        "checkHelp": "Compare toutes les charges aux lignes. Mesurez d'abord au moins 10 gouttes.",
+        "testHelp": "Mesure une goutte de plus et la compare aux lignes."
+      },
+      "responses": {
+        "measuredPattern": "Nouvelles charges : {{charges}}. Gouttes mesurées : {{count}}."
       }
     }
   },
   "preferences": {
-    "title": "Simulation",
-    "exampleToggle": "Exemple de bascule"
+    "title": "Simulation"
   }
 }

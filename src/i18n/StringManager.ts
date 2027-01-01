@@ -54,43 +54,6 @@ const stringProperties = LocalizedString.getNestedStringProperties({
   es: stringsEs,
 });
 
-// seed:reference-string-types:start
-/**
- * Explicit shape of one screen's `a11y.<screenKey>` group, exposed by
- * {@link StringManager.getSimA11yStrings}. Keep this in sync with `strings_en.json` —
- * a locale key rename that is not mirrored here fails at the getter return (not silently).
- */
-export type SimScreenA11yStrings = {
-  readonly screenSummary: {
-    readonly playAreaStringProperty: ReadOnlyProperty<string>;
-    readonly controlAreaStringProperty: ReadOnlyProperty<string>;
-    readonly interactionHintStringProperty: ReadOnlyProperty<string>;
-  };
-  readonly currentDetailsStringProperty: ReadOnlyProperty<string>;
-  readonly controls: {
-    readonly exampleControlStringProperty: ReadOnlyProperty<string>;
-    readonly resetAllHelpStringProperty: ReadOnlyProperty<string>;
-  };
-  readonly responses: {
-    readonly resetAllStringProperty: ReadOnlyProperty<string>;
-  };
-};
-
-/** Explicit `a11y` tree exposed by {@link StringManager.getA11yStrings}: one group per screen. */
-export type SimA11yStrings = {
-  readonly sim: SimScreenA11yStrings;
-};
-
-/**
- * Explicit Preferences → Simulation labels from {@link StringManager.getPreferences}.
- * Same sync rule as {@link SimA11yStrings}.
- */
-export type SimPreferenceStrings = {
-  readonly titleStringProperty: ReadOnlyProperty<string>;
-  readonly exampleToggleStringProperty: ReadOnlyProperty<string>;
-};
-// seed:reference-string-types:end
-
 /**
  * StringManager is a singleton that provides typed access to all localized
  * strings. Use `StringManager.getInstance()` everywhere — never construct it
@@ -123,42 +86,66 @@ export class StringManager {
    * Each property updates automatically when the locale changes.
    */
   public getScreenNames(): {
-    readonly simStringProperty: ReadOnlyProperty<string>;
+    readonly terminalSpeedStringProperty: ReadOnlyProperty<string>;
+    readonly suspendStringProperty: ReadOnlyProperty<string>;
+    readonly quantizationStringProperty: ReadOnlyProperty<string>;
   } {
     return {
-      simStringProperty: stringProperties.screens.simStringProperty,
+      terminalSpeedStringProperty: stringProperties.screens.terminalSpeedStringProperty,
+      suspendStringProperty: stringProperties.screens.suspendStringProperty,
+      quantizationStringProperty: stringProperties.screens.quantizationStringProperty,
     };
   }
 
-  /**
-   * Accessibility (Interactive Description) StringProperties for every screen.
-   *
-   * Returns the whole reactive `a11y` tree, one group per screen key. Screens
-   * normally read their own group through {@link getSimA11yStrings}.
-   */
-  public getA11yStrings(): SimA11yStrings {
+  /** Labels and units shared by several screens. */
+  public getCommonStrings() {
+    return stringProperties.common;
+  }
+
+  /** Visible labels for the Terminal Speed screen. */
+  public getTerminalSpeedStrings() {
+    return stringProperties.terminalSpeed;
+  }
+
+  /** Visible labels for the Suspend screen. */
+  public getSuspendStrings() {
+    return stringProperties.suspend;
+  }
+
+  /** Visible labels for the Quantization screen. */
+  public getQuantizationStrings() {
+    return stringProperties.quantization;
+  }
+
+  /** Accessibility strings for every screen, one group per screen key. */
+  public getA11yStrings() {
     return stringProperties.a11y;
   }
 
-  /**
-   * The Sim screen's `a11y.sim` group, used by the parallel DOM:
-   *   - `screenSummary.*` — play-area / control-area overview and an interaction
-   *     hint, read by `SimScreenSummaryContent`.
-   *   - `currentDetails` — a paragraph describing the simulation's current state.
-   *     In a real sim, derive a live version from model Properties (see
-   *     LunarLander's ScreenSummaryContent for the canonical pattern).
-   *
-   * Add `accessibleName` / `accessibleHelpText` strings for this screen's controls
-   * to the same group.
-   */
-  public getSimA11yStrings(): SimScreenA11yStrings {
-    return stringProperties.a11y.sim;
+  /** Accessibility strings shared by several screens. */
+  public getCommonA11yStrings() {
+    return stringProperties.a11y.common;
+  }
+
+  /** Accessibility strings for the Terminal Speed screen. */
+  public getTerminalSpeedA11yStrings() {
+    return stringProperties.a11y.terminalSpeed;
+  }
+
+  /** Accessibility strings for the Suspend screen. */
+  public getSuspendA11yStrings() {
+    return stringProperties.a11y.suspend;
+  }
+
+  /** Accessibility strings for the Quantization screen. */
+  public getQuantizationA11yStrings() {
+    return stringProperties.a11y.quantization;
   }
 
   /**
    * Simulation-specific preference labels shown in Preferences → Simulation.
    */
-  public getPreferences(): SimPreferenceStrings {
+  public getPreferences() {
     return stringProperties.preferences;
   }
 }

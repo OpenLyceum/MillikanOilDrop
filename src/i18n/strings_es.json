@@ -1,27 +1,160 @@
 {
-  "title": "Plantilla de Simulación",
+  "title": "Gota de aceite de Millikan",
   "screens": {
-    "sim": "Simulación"
+    "terminalSpeed": "Velocidad terminal",
+    "suspend": "Suspender",
+    "quantization": "Cuantización"
+  },
+  "common": {
+    "dropPattern": "Gota {{number}}",
+    "nextDrop": "Otra gota",
+    "radius": "Radio",
+    "netWeight": "Peso menos empuje",
+    "speed": "Velocidad",
+    "millimeters": "mm",
+    "secondsPattern": "{{value}} s",
+    "lengthPattern": "{{value}} mm",
+    "speedPattern": "{{value}} mm/s",
+    "radiusPattern": "{{value}} µm",
+    "forcePattern": "{{value}} fN",
+    "chargePattern": "{{value}} × 10⁻¹⁹ C"
+  },
+  "terminalSpeed": {
+    "startLine": "Línea de inicio",
+    "stopLine": "Línea de fin",
+    "timeTheFall": "Mide la caída",
+    "timeInstructions": "Inicia y pulsa el botón cuando la gota cruce cada línea.",
+    "startStopwatch": "Iniciar cronómetro",
+    "stopStopwatch": "Parar cronómetro",
+    "releaseAgain": "Soltar de nuevo",
+    "findTheRadius": "Halla el radio",
+    "radiusInstructions": "Cambia el radio hasta que las dos fuerzas se equilibren.",
+    "checkRadius": "Comprobar radio",
+    "stopwatch": "Cronómetro",
+    "lineDistance": "Distancia entre líneas",
+    "forcesPattern": "Fuerzas sobre una gota de {{radius}} µm de radio",
+    "drag": "Resistencia a la velocidad medida",
+    "badTimingPattern": "La gota cayó {{distance}} mm mientras la cronometrabas, pero las líneas están a {{lines}} mm. Suéltala de nuevo y pulsa justo en las líneas.",
+    "weightWins": "Todavía no. A una gota de este radio la gravedad le gana a la resistencia, así que caería más rápido. Prueba un radio menor.",
+    "dragWins": "Todavía no. Con este radio la resistencia es demasiado grande, así que la gota caería más despacio. Prueba un radio mayor.",
+    "balancedPattern": "Las fuerzas se equilibran. Una gota que cae a {{speed}} mm/s tiene un radio de unos {{radius}} µm."
+  },
+  "suspend": {
+    "voltage": "Voltaje",
+    "voltagePattern": "{{value}} V",
+    "topPlate": "Placa superior",
+    "positive": "positiva",
+    "negative": "negativa",
+    "showForces": "Mostrar fuerzas",
+    "electricForce": "Fuerza eléctrica",
+    "dropCharge": "Carga de la gota",
+    "check": "Comprobar",
+    "instructions": "Inicia y haz que la gota flote. Luego elige el signo de su carga.",
+    "measurements": "Medidas",
+    "downPattern": "{{value}} mm/s abajo",
+    "upPattern": "{{value}} mm/s arriba",
+    "atPlate": "apoyada en una placa",
+    "chargesFound": "Cargas halladas",
+    "formula": "Carga = (peso − empuje) × distancia entre placas ÷ voltaje",
+    "plateDistance": "Distancia entre placas",
+    "noVoltage": "Todavía no hay fuerza eléctrica. Aumenta el voltaje.",
+    "falling": "La gota es empujada hacia abajo. ¿Apunta hacia arriba la fuerza eléctrica, y es bastante grande?",
+    "rising": "La gota es empujada hacia arriba. La fuerza eléctrica es mayor de lo necesario.",
+    "wrongSign": "La gota flota, pero tiene el otro signo. Las cargas opuestas se atraen: ¿qué placa tira de ella hacia arriba?",
+    "correctPattern": "Correcto. La gota flota y su carga es {{charge}}."
+  },
+  "quantization": {
+    "measureDrops": "Medir 5 gotas",
+    "spacing": "Separación",
+    "correction": "Corregir gotas pequeñas",
+    "checkSpacing": "Comprobar separación",
+    "testNewDrop": "Probar con otra gota",
+    "instructions": "Mide al menos 10 gotas. Luego halla la mayor separación que ponga cada carga sobre una línea.",
+    "chargeTitle": "Tamaño de la carga (10⁻¹⁹ C)",
+    "offsetTitle": "Distancia a la línea más cercana (fracción de la separación)",
+    "dropNumber": "Número de gota",
+    "multiplePattern": "{{number}} ×",
+    "missesPattern": "{{misses}} de {{count}} cargas quedan lejos de las líneas, mucho más que su barra de error. Prueba otra separación.",
+    "tooSmall": "Las cargas coinciden con estas líneas, pero también con una separación mayor. ¿Hay líneas sin gotas? Busca la mayor separación que sirva.",
+    "fitsPattern": "Las cargas coinciden, y ninguna separación mayor sirve. Cada carga es un múltiplo de unos {{spacing}} × 10⁻¹⁹ C. El valor aceptado de la carga elemental es {{accepted}} × 10⁻¹⁹ C.",
+    "uncorrectedPattern": "{{misses}} de {{count}} cargas no caen en las líneas. Sin la corrección, todas las cargas salen demasiado grandes, sobre todo en gotas pequeñas. Actívala y prueba de nuevo.",
+    "agreesPattern": "La gota nueva tiene {{charge}} × 10⁻¹⁹ C. Coincide con {{multiple}} × {{spacing}} = {{line}}.",
+    "disagreesPattern": "La gota nueva tiene {{charge}} × 10⁻¹⁹ C. La línea más cercana, {{multiple}} × {{spacing}} = {{line}}, está demasiado lejos.",
+    "meaninglessPattern": "La gota nueva tiene {{charge}} × 10⁻¹⁹ C y está cerca de una línea, pero con líneas tan juntas cualquier carga lo estaría."
   },
   "a11y": {
-    "sim": {
+    "common": {
+      "resetAllHelp": "Devuelve esta pantalla a su estado inicial.",
+      "resetAll": "Pantalla reiniciada.",
+      "timePattern": "{{time}} s.",
+      "depthPattern": "La gota está {{depth}} mm por debajo de la placa superior.",
+      "nextDropHelp": "Trae otra gota.",
+      "nextDropResponsePattern": "La gota {{number}} está lista."
+    },
+    "terminalSpeed": {
       "screenSummary": {
-        "playArea": "El área de juego muestra el contenido principal de la simulación.",
-        "controlArea": "El área de control tiene un botón Restablecer todo que devuelve la simulación a su estado inicial.",
-        "interactionHint": "Explora la simulación interactuando con sus controles."
+        "playArea": "El área de juego muestra una gota de aceite entre dos placas, con una línea de inicio a 1.5 mm y una de fin a 3.5 mm de la placa superior, las medidas y barras para las dos fuerzas sobre una gota.",
+        "controlArea": "El área de control tiene un botón de cronómetro, otro para soltar la gota de nuevo, un radio que probar y un botón para comprobarlo.",
+        "interactionHint": "Inicia, cronometra la gota entre las líneas y luego halla el radio con el que se equilibran las fuerzas."
       },
-      "currentDetails": "La simulación está en su estado inicial.",
+      "currentDetailsPattern": "Gota {{number}}. {{depth}} {{timing}} El radio que se prueba es {{radius}} µm. {{result}}",
+      "notTimed": "La caída no se ha cronometrado.",
+      "timing": "El cronómetro está en marcha.",
+      "timedPattern": "La caída duró {{duration}} s, una velocidad de {{speed}} mm/s. El peso menos el empuje es {{weight}} fN y la resistencia {{drag}} fN.",
       "controls": {
-        "exampleControl": "Control de ejemplo",
-        "resetAllHelp": "Devuelve la simulación a su estado inicial."
+        "stopwatchHelp": "Púlsalo cuando la gota cruce la línea de inicio, y otra vez en la línea de fin.",
+        "releaseHelp": "Devuelve la misma gota arriba y pone a cero el cronómetro.",
+        "radiusHelp": "Fija el radio con el que se calculan las dos fuerzas.",
+        "checkHelp": "Dice si las fuerzas se equilibran con este radio. Primero cronometra la caída."
       },
       "responses": {
-        "resetAll": "La simulación se ha restablecido a su estado inicial."
+        "started": "Cronómetro iniciado.",
+        "stoppedPattern": "Cronómetro parado en {{duration}} s. La velocidad es {{speed}} mm/s.",
+        "nothingTimed": "Cronómetro parado. No había pasado tiempo.",
+        "released": "La gota está otra vez arriba. El cronómetro está a cero.",
+        "atStartLine": "La gota está en la línea de inicio.",
+        "atStopLine": "La gota está en la línea de fin.",
+        "landed": "La gota ha llegado a la placa inferior."
+      }
+    },
+    "suspend": {
+      "screenSummary": {
+        "playArea": "El área de juego muestra una gota de aceite cargada entre dos placas, su radio, peso y velocidad, y una lista de las cargas halladas.",
+        "controlArea": "El área de control tiene el voltaje, el signo de la placa superior, una opción para mostrar fuerzas y la elección del signo de la carga de la gota.",
+        "interactionHint": "Ajusta el voltaje y la placa superior hasta que la velocidad de la gota sea casi cero."
+      },
+      "currentDetailsPattern": "La gota {{number}} tiene un radio de {{radius}} µm. El voltaje es {{voltage}} V y la placa superior es {{topPlate}}. {{depth}} Su velocidad: {{speed}}. {{result}}",
+      "controls": {
+        "voltageHelp": "Fija el voltaje entre las placas.",
+        "topPlateHelp": "Invierte el campo eléctrico entre las placas.",
+        "showForcesHelp": "Dibuja flechas para el peso menos el empuje y para la fuerza eléctrica.",
+        "dropChargeHelp": "Tu respuesta sobre el signo de la carga.",
+        "checkHelp": "Comprueba que la gota flota y que elegiste el signo correcto."
+      }
+    },
+    "quantization": {
+      "screenSummary": {
+        "playArea": "El área de juego muestra un gráfico de las cargas de las gotas medidas con líneas a distancias iguales, y otro de la distancia de cada carga a su línea más cercana.",
+        "controlArea": "El área de control tiene un botón para medir gotas, la separación de las líneas, una corrección para gotas pequeñas y botones para comprobar la separación y probarla con otra gota.",
+        "interactionHint": "Mide al menos 10 gotas y busca el mayor número del que cada carga sea un múltiplo."
+      },
+      "currentDetailsPattern": "Gotas medidas: {{count}}. Las líneas están separadas {{spacing}} × 10⁻¹⁹ C. {{result}}",
+      "chargeListPattern": "Cargas de las gotas, en unidades de 10⁻¹⁹ C: {{charges}}.",
+      "noCharges": "No se ha medido ninguna gota.",
+      "chargeWithErrorPattern": "{{charge}} ± {{uncertainty}}",
+      "controls": {
+        "measureHelp": "Cronometra y suspende cinco gotas más por ti.",
+        "spacingHelp": "Fija la distancia entre las líneas, en unidades de 10⁻¹⁹ C.",
+        "correctionHelp": "Tiene en cuenta la menor resistencia sobre gotas que se deslizan entre las moléculas de aire.",
+        "checkHelp": "Compara todas las cargas con las líneas. Mide antes al menos 10 gotas.",
+        "testHelp": "Mide una gota más y la compara con las líneas."
+      },
+      "responses": {
+        "measuredPattern": "Cargas nuevas: {{charges}}. Gotas medidas: {{count}}."
       }
     }
   },
   "preferences": {
-    "title": "Simulación",
-    "exampleToggle": "Ejemplo de alternancia"
+    "title": "Simulación"
   }
 }

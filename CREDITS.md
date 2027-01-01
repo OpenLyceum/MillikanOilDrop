@@ -1,6 +1,6 @@
-# Credits — SceneryStackTemplate
+# Credits — Millikan Oil Drop
 
-Reusable SceneryStack simulation template (one or N screens) with Vite, TypeScript, Biome, PWA support, and i18n scaffolding.
+An original OpenLyceum simulation of the oil-drop experiment of Robert Millikan and Harvey Fletcher.
 
 ## License
 

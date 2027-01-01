@@ -22,23 +22,34 @@ import "./brand.js";
 import { onReadyToLaunch, PreferencesModel, Sim } from "scenerystack/sim";
 import { Tandem } from "scenerystack/tandem";
 import { StringManager } from "./i18n/StringManager.js";
-import { SimPreferencesModel } from "./preferences/SimPreferencesModel.js";
-import { SimPreferencesNode } from "./preferences/SimPreferencesNode.js";
-import SimColors from "./SimColors.js";
-import { SimScreen } from "./sim-screen/SimScreen.js";
+import MillikanOilDropColors from "./MillikanOilDropColors.js";
+import { MillikanOilDropPreferencesModel } from "./preferences/MillikanOilDropPreferencesModel.js";
+import { MillikanOilDropPreferencesNode } from "./preferences/MillikanOilDropPreferencesNode.js";
+import { QuantizationScreen } from "./quantization/QuantizationScreen.js";
+import { SuspendScreen } from "./suspend/SuspendScreen.js";
+import { TerminalSpeedScreen } from "./terminal-speed/TerminalSpeedScreen.js";
 
 onReadyToLaunch(() => {
   const stringManager = StringManager.getInstance();
 
-  // Simulation-specific preferences; initial values come from simQueryParameters.
-  const simPreferences = new SimPreferencesModel(Tandem.ROOT.createTandem("preferences"));
+  // Simulation-specific preferences; initial values come from millikanOilDropQueryParameters.
+  const simPreferences = new MillikanOilDropPreferencesModel(Tandem.ROOT.createTandem("preferences"));
 
   const screens = [
-    new SimScreen({
-      // The screen name Property updates automatically when the locale changes
-      name: stringManager.getScreenNames().simStringProperty,
-      tandem: Tandem.ROOT.createTandem("simScreen"),
-      backgroundColorProperty: SimColors.backgroundColorProperty,
+    new TerminalSpeedScreen({
+      name: stringManager.getScreenNames().terminalSpeedStringProperty,
+      tandem: Tandem.ROOT.createTandem("terminalSpeedScreen"),
+      backgroundColorProperty: MillikanOilDropColors.backgroundColorProperty,
+    }),
+    new SuspendScreen({
+      name: stringManager.getScreenNames().suspendStringProperty,
+      tandem: Tandem.ROOT.createTandem("suspendScreen"),
+      backgroundColorProperty: MillikanOilDropColors.backgroundColorProperty,
+    }),
+    new QuantizationScreen({
+      name: stringManager.getScreenNames().quantizationStringProperty,
+      tandem: Tandem.ROOT.createTandem("quantizationScreen"),
+      backgroundColorProperty: MillikanOilDropColors.backgroundColorProperty,
     }),
   ];
 
@@ -54,7 +65,7 @@ onReadyToLaunch(() => {
       simulationOptions: {
         customPreferences: [
           {
-            createContent: (tandem: Tandem) => new SimPreferencesNode(simPreferences, tandem),
+            createContent: (tandem: Tandem) => new MillikanOilDropPreferencesNode(simPreferences, tandem),
           },
         ],
       },

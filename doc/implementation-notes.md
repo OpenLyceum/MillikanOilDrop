@@ -1,144 +1,38 @@
-# Implementation Notes - SceneryStack Template
+# Implementation notes — Millikan Oil Drop
 
-Developer-facing notes on the **SceneryStackTemplate** scaffold. **Replace and expand this file when
-forking** to describe your sim's real architecture, following the outline in
-[Baton `doc/sim-docs.md`](https://github.com/OpenLyceum/Baton/blob/main/doc/sim-docs.md)
-(Architecture, Key design decisions, sim-specific sections, Testing). The sections below about
-the template itself (forking checklist, multi-screen, PWA, stubs) do not belong in a sim's notes.
-Until then, this documents what the template provides out of the box.
+Developer-facing notes for `millikan-oil-drop`. The physics and every configured number are described for educators in
+[model.md](model.md).
 
-## Architecture Overview
-
-SceneryStackTemplate is the fleet-canonical starting point for new SceneryStack sims (one or N screens).
-It demonstrates Model–View separation, color profiles, localization, reset behavior, accessibility
-reference wiring, and reusable common components — **without** domain physics.
+## Architecture
 
 ```
-main.ts
-  └─ SimScreen             (Screen<SimModel, SimScreenView>)
-       ├─ SimModel          state + logic  (src/sim-screen/model/)  ← stub: add physics here
-       └─ SimScreenView     visuals        (src/sim-screen/view/)
-            ├─ SimScreenSummaryContent     (PDOM overview — reference a11y pattern)
-            └─ SimKeyboardHelpContent      (keyboard help dialog)
-
-src/common/
-  ├─ SimPanel.ts           pre-themed panel (uses SimColors)
-  ├─ SimButtonOptions.ts   flat button / combo-box option bundles
-  └─ TimeModel.ts          composable play/pause + elapsed time
-
-src/preferences/
-  ├─ SimPreferencesModel   sim-specific pref state
-  ├─ SimPreferencesNode    pref UI in Preferences → Simulation
-  └─ simQueryParameters    QueryStringMachine declarations
+src/
+  common/model/    dropPhysics (forces, and the radius and charge that follow), seeded random numbers, the clock
+  common/view/     DropScreenView, ChamberNode, ReadoutListNode, time control, buttons and panel controls
+  terminal-speed/  TerminalSpeedModel (stopwatch, radius check); force bars
+  suspend/         SuspendModel (voltage, motion, charge check); force legend
+  quantization/    QuantizationModel, dropMeasurements, spacingFit; two graphs
 ```
 
-Data flows Model → View through AXON `Property` objects (`.link()` / `.lazyLink()`). The view never
-integrates physics; the model never imports scenery.
+- `dropPhysics` is the only place with equations. The motion, the simulated readings and the analysis all use it.
+- Each screen has a `*Descriptions.ts` module for the text that the panel, the spoken responses and the summary share.
 
-## Forking checklist
+## Key design decisions
 
-### Automated rename + scaffold (recommended)
+- **Velocity, not acceleration.** The speed follows from the forces at once, so the motion does not depend on the frame rate.
+- **The stopwatch is judged by how far the drop fell,** not by when the button was pressed. Reacting equally late at both lines is fine.
+- **Verdicts are withdrawn when their settings change,** so a message never describes something that is no longer on the screen.
+- **The check of the spacing uses only the data.** It never compares with the accepted value, which is shown only after the check passes.
+- **Without the correction the check never passes,** even when a spacing happens to fit the distorted charges.
+- **Testing on a new drop warns about close lines.** When half the spacing is within reach of the error, agreement means nothing.
+- **Lifetime.** View nodes live as long as the sim and have no `dispose`. The models define one and are in the leak suite.
 
-```sh
-npm run rename -- --id my-sim --name "My Simulation"
-npm run scaffold-screens -- --screens Intro,Lab   # or omit --screens for one screen
-npm run check
-```
+## Testing
 
-Or from the workspace: `Baton/scripts/create-sim.sh --repo MySim --name "My Simulation"`.
-
-`scripts/rename-sim.ts` updates sim-level identifiers (package id, Colors, Preferences).
-`scripts/scaffold-screens.ts` emits fleet-named screen folders and wires main/strings/icons.
-
-### Manual steps (after rename/scaffold or if skipping the scripts)
-
-1. **`doc/model.md`** — educator physics (equations, ranges, simplifications).
-2. **`doc/implementation-notes.md`** — this file, rewritten for your architecture.
-3. **Screen model(s)** — real Properties, `step(dt)`, `reset()`; compose `TimeModel` if animated.
-4. **Screen view(s)** — play area + controls; wire `ResetAllButton` to `model.reset()`.
-5. **`*Colors.ts`** — sim palette (default + projector profiles).
-6. **Locale JSON** — title, strings, `a11y` keys; register locales in `init.ts`.
-7. **`public/icons/icon.svg`** → `npm run icons`; align theme color in `index.html` / vite config.
-8. **`tests/setup.ts`** — `init({ name: … })` must match `package.json` name after rename.
-9. **`AGENTS.md`** — sim-specific file map and pitfalls for AI assistants.
-
-## Common components (keep when forking)
-
-### SimPanel
-
-Every control panel should use `SimPanel` so projector-mode switching is automatic:
-
-```typescript
-import { SimPanel } from "../../common/SimPanel.js";
-const panel = new SimPanel(content);
-const panelWide = new SimPanel(content, { xMargin: 20 });
-```
-
-### TimeModel
-
-Compose into your screen model for animation (do not subclass `TimeModel`):
-
-```typescript
-export class MyModel implements TModel {
-  public readonly timer = new TimeModel();  // { initiallyPlaying: true } to auto-play
-
-  public step(dt: number): void {
-    if (!this.timer.isPlayingProperty.value) return;
-    this.stepOnce(dt);
-  }
-  public stepOnce(dt: number): void {  // step-forward calls this while paused
-    this.timer.advance(dt);
-    // physics uses this.timer.timeProperty.value
-  }
-  public reset(): void { this.timer.reset(); /* restore initial state */ }
-}
-```
-
-Wire `TimeControlNode` to `model.timer.isPlayingProperty` in the view (plus
-`timeSpeedProperty` / `timeSpeeds` when using `timeSpeedMultipliers`). The file is
-template-owned; configure it through options rather than editing a copy.
-
-### SimButtonOptions
-
-Spread flat button options into every push/round button and `TimeControlNode` (see `AGENTS.md`).
-Use `SIM_COMBO_BOX_OPTIONS` + `LIGHT_SURFACE_TEXT_FILL` for light control surfaces on dark panels.
-
-## Accessibility (reference implementation)
-
-The template is the **canonical OpenLyceum a11y reference**:
-
-- PDOM `accessibleName` on interactive nodes (prefer live `StringProperty`s).
-- `SimScreenSummaryContent` with a live `currentDetailsContent` `DerivedProperty` over model state.
-- Explicit `pdomOrder` + `SimKeyboardHelpContent`.
-- Strings under `a11y.<screenKey>` in locale JSON → `StringManager.getSimA11yStrings()` (per screen) and `getA11yStrings()` (whole tree).
-
-Full checklist: [Baton/ACCESSIBILITY.md](https://github.com/OpenLyceum/Baton/blob/main/ACCESSIBILITY.md).
-
-## Testing (fleet layout — keep when forking)
-
-| Path | Purpose |
-|---|---|
-| `vitest.config.ts` | `happy-dom`; `setupFiles: ["./tests/setup.ts"]`; `execArgv: ["--expose-gc"]` |
-| `tests/setup.ts` | Canvas/AudioContext mocks + `init()` before SceneryStack imports |
-| `tests/TimeModel.test.ts` | **Replace** with real model/physics tests mirroring `src/` |
-| `tests/memory-leak.test.ts` | WeakRef + `forceGC` dispose regression |
-| `tests/fuzz/fuzz.spec.ts` | Optional Playwright smoke via `?fuzz` |
-
-Run `npm test`. Expand `memory-leak.test.ts` when adding runtime-created nodes or Property links.
-
-## Multi-screen simulations
-
-Default is single-screen. To add screens, see **`doc/multi-screen.md`**: per-screen folders mirroring
-`src/sim-screen/`, `StringManager` screen-name getters, optional shared root model, a shared
-`src/common/{SimName}ScreenIcons.ts` module (`create{Screen}Icon()` factories wired as
-`homeScreenIcon` / `navigationBarIcon`), and register all screens in `main.ts`.
-
-## PWA
-
-After `npm run build`, the sim is installable offline via Workbox (`dist/manifest.webmanifest`).
-
-## Known template stubs (remove when forking)
-
-- `SimModel.step()` / `reset()` — empty placeholders until you add physics.
-- Placeholder play-area content in `SimScreenView` — replace with real UI.
-- `tests/TimeModel.test.ts` — sample only; add tests for your model under `tests/`.
+- `tests/common/model/dropPhysics.test.ts` compares the forces with SI units and recovers radius and charge from a fall and a hover.
+- `tests/terminal-speed/model` solves every drop on the grid of the slider with imperfect timing, and covers bad timings and landing.
+- `tests/suspend/model` holds every drop with a whole number of volts, and covers each verdict, the plates and the frame rate.
+- `tests/quantization/model` checks that e passes and e/2, e/3 and 2e do not for any number of drops, that the errors have the stated
+  size, and that the result does not hinge on the seed.
+- `tests/memory-leak.test.ts` covers the models.
+- Fuzz with a free port: `FUZZ_SEED=n FUZZ_PORT=5299 npm run test:fuzz:quick`.

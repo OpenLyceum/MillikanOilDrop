@@ -5,15 +5,18 @@
  * nodes, with a factory that builds a fresh instance. The shared harness in
  * tests/helpers/memoryLeak.ts (template-owned) checks that each one is garbage
  * collected after dispose() and leaves no survivors across repeated cycles
- * (idempotentDispose: true also checks a second dispose()). Add sim-specific leak
- * tests below using forceGC().
+ * (idempotentDispose: true also checks a second dispose()).
  */
 
-// seed:leak-imports:start
 import { TimeModel } from "../src/common/TimeModel.js";
-// seed:leak-imports:end
+import { QuantizationModel } from "../src/quantization/model/QuantizationModel.js";
+import { SuspendModel } from "../src/suspend/model/SuspendModel.js";
+import { TerminalSpeedModel } from "../src/terminal-speed/model/TerminalSpeedModel.js";
 import { describeDisposalLeaks } from "./helpers/memoryLeak.js";
 
-// seed:leak-cases:start
-describeDisposalLeaks([{ name: "TimeModel", create: () => new TimeModel(), idempotentDispose: true }]);
-// seed:leak-cases:end
+describeDisposalLeaks([
+  { name: "TimeModel", create: () => new TimeModel(), idempotentDispose: true },
+  { name: "TerminalSpeedModel", create: () => new TerminalSpeedModel() },
+  { name: "SuspendModel", create: () => new SuspendModel() },
+  { name: "QuantizationModel", create: () => new QuantizationModel() },
+]);

@@ -12,15 +12,17 @@
 
 import { StringProperty } from "scenerystack/axon";
 import { Tandem } from "scenerystack/tandem";
-// seed:soak-imports:start
-import SimColors from "../../src/SimColors.js";
-import { SimScreen } from "../../src/sim-screen/SimScreen.js";
-// seed:soak-imports:end
+import MillikanOilDropColors from "../../src/MillikanOilDropColors.js";
+import { QuantizationScreen } from "../../src/quantization/QuantizationScreen.js";
+import { SuspendScreen } from "../../src/suspend/SuspendScreen.js";
+import { TerminalSpeedScreen } from "../../src/terminal-speed/TerminalSpeedScreen.js";
 import { describeHeadlessSoak } from "../helpers/headlessSoak.js";
 
 describeHeadlessSoak({
-  // seed:soak-screens:start
-  screens: () => [new SimScreen({ name: new StringProperty("Sim"), tandem: Tandem.OPT_OUT })],
-  tracked: () => ({ SimColors }),
-  // seed:soak-screens:end
+  screens: () => [
+    new TerminalSpeedScreen({ name: new StringProperty("Terminal Speed"), tandem: Tandem.OPT_OUT }),
+    new SuspendScreen({ name: new StringProperty("Suspend"), tandem: Tandem.OPT_OUT }),
+    new QuantizationScreen({ name: new StringProperty("Quantization"), tandem: Tandem.OPT_OUT }),
+  ],
+  tracked: () => ({ MillikanOilDropColors }),
 });

@@ -1,27 +1,160 @@
 {
-  "title": "SceneryStack Template",
+  "title": "Millikan Oil Drop",
   "screens": {
-    "sim": "Sim"
+    "terminalSpeed": "Terminal Speed",
+    "suspend": "Suspend",
+    "quantization": "Quantization"
+  },
+  "common": {
+    "dropPattern": "Drop {{number}}",
+    "nextDrop": "Next drop",
+    "radius": "Radius",
+    "netWeight": "Weight minus buoyancy",
+    "speed": "Speed",
+    "millimeters": "mm",
+    "secondsPattern": "{{value}} s",
+    "lengthPattern": "{{value}} mm",
+    "speedPattern": "{{value}} mm/s",
+    "radiusPattern": "{{value}} µm",
+    "forcePattern": "{{value}} fN",
+    "chargePattern": "{{value}} × 10⁻¹⁹ C"
+  },
+  "terminalSpeed": {
+    "startLine": "Start line",
+    "stopLine": "Stop line",
+    "timeTheFall": "Time the fall",
+    "timeInstructions": "Play, and press the button as the drop crosses each line.",
+    "startStopwatch": "Start stopwatch",
+    "stopStopwatch": "Stop stopwatch",
+    "releaseAgain": "Release again",
+    "findTheRadius": "Find the radius",
+    "radiusInstructions": "Change the radius until the two forces balance.",
+    "checkRadius": "Check radius",
+    "stopwatch": "Stopwatch",
+    "lineDistance": "Distance between lines",
+    "forcesPattern": "Forces on a drop with a radius of {{radius}} µm",
+    "drag": "Drag at the measured speed",
+    "badTimingPattern": "The drop fell {{distance}} mm while you timed it, but the lines are {{lines}} mm apart. Release it again, and press the button right at the lines.",
+    "weightWins": "Not yet. A drop of this radius is pulled down harder than the drag holds it back, so it would fall faster. Try a smaller radius.",
+    "dragWins": "Not yet. For a drop of this radius the drag is too strong, so it would fall more slowly. Try a larger radius.",
+    "balancedPattern": "The forces balance. A drop that falls at {{speed}} mm/s has a radius of about {{radius}} µm."
+  },
+  "suspend": {
+    "voltage": "Voltage",
+    "voltagePattern": "{{value}} V",
+    "topPlate": "Top plate",
+    "positive": "positive",
+    "negative": "negative",
+    "showForces": "Show forces",
+    "electricForce": "Electric force",
+    "dropCharge": "Charge of the drop",
+    "check": "Check",
+    "instructions": "Play, and make the drop hover. Then choose the sign of its charge.",
+    "measurements": "Measurements",
+    "downPattern": "{{value}} mm/s down",
+    "upPattern": "{{value}} mm/s up",
+    "atPlate": "resting on a plate",
+    "chargesFound": "Charges found",
+    "formula": "Charge = (weight − buoyancy) × plate distance ÷ voltage",
+    "plateDistance": "Distance between plates",
+    "noVoltage": "There is no electric force yet. Raise the voltage.",
+    "falling": "The drop is pulled down. Does the electric force point up, and is it strong enough?",
+    "rising": "The drop is pulled up. The electric force is stronger than it needs to be.",
+    "wrongSign": "The drop hovers, but it has the other sign. Opposite charges attract: which plate pulls it up?",
+    "correctPattern": "Correct. The drop hovers, and its charge is {{charge}}."
+  },
+  "quantization": {
+    "measureDrops": "Measure 5 drops",
+    "spacing": "Line spacing",
+    "correction": "Correct drag on small drops",
+    "checkSpacing": "Check spacing",
+    "testNewDrop": "Test on a new drop",
+    "instructions": "Measure at least 10 drops. Then find the largest spacing that puts every charge on a line.",
+    "chargeTitle": "Size of the charge (10⁻¹⁹ C)",
+    "offsetTitle": "Distance from the nearest line (fraction of the spacing)",
+    "dropNumber": "Drop number",
+    "multiplePattern": "{{number}} ×",
+    "missesPattern": "{{misses}} of {{count}} charges miss the lines by clearly more than their error bars. Try another spacing.",
+    "tooSmall": "The charges fit these lines, but a larger spacing fits them too. Are there lines without any drops? Look for the largest spacing that fits.",
+    "fitsPattern": "The charges fit, and no larger spacing does. Every charge is a multiple of about {{spacing}} × 10⁻¹⁹ C. The accepted elementary charge is {{accepted}} × 10⁻¹⁹ C.",
+    "uncorrectedPattern": "{{misses}} of {{count}} charges miss the lines. Without the correction every charge comes out too large, and most of all for small drops. Switch it on and try again.",
+    "agreesPattern": "The new drop has {{charge}} × 10⁻¹⁹ C. That agrees with {{multiple}} × {{spacing}} = {{line}}.",
+    "disagreesPattern": "The new drop has {{charge}} × 10⁻¹⁹ C. The nearest line, {{multiple}} × {{spacing}} = {{line}}, is too far away to agree.",
+    "meaninglessPattern": "The new drop has {{charge}} × 10⁻¹⁹ C and is near a line, but these lines are so close together that any charge would be."
   },
   "a11y": {
-    "sim": {
+    "common": {
+      "resetAllHelp": "Returns this screen to its starting state.",
+      "resetAll": "Screen reset.",
+      "timePattern": "{{time}} s.",
+      "depthPattern": "The drop is {{depth}} mm below the top plate.",
+      "nextDropHelp": "Brings in another drop.",
+      "nextDropResponsePattern": "Drop {{number}} is ready."
+    },
+    "terminalSpeed": {
       "screenSummary": {
-        "playArea": "The play area shows the main simulation content.",
-        "controlArea": "The control area has a Reset All button that returns the simulation to its starting state.",
-        "interactionHint": "Explore the simulation by interacting with its controls."
+        "playArea": "The play area shows an oil drop between two plates with a start line 1.5 mm and a stop line 3.5 mm below the top plate, the measurements, and bars for the two forces on a drop.",
+        "controlArea": "The control area has a stopwatch button, a button to release the drop again, a radius to try, and a button to check it.",
+        "interactionHint": "Play, time the drop between the lines, and then find the radius at which the forces balance."
       },
-      "currentDetails": "The simulation is in its initial state.",
+      "currentDetailsPattern": "Drop {{number}}. {{depth}} {{timing}} The radius being tried is {{radius}} µm. {{result}}",
+      "notTimed": "The fall has not been timed.",
+      "timing": "The stopwatch is running.",
+      "timedPattern": "The timed fall took {{duration}} s, a speed of {{speed}} mm/s. The weight minus buoyancy is {{weight}} fN and the drag {{drag}} fN.",
       "controls": {
-        "exampleControl": "Example control",
-        "resetAllHelp": "Returns the simulation to its starting state."
+        "stopwatchHelp": "Press when the drop crosses the start line, and again at the stop line.",
+        "releaseHelp": "Puts the same drop back at the top and clears the stopwatch.",
+        "radiusHelp": "Sets the radius for which the two forces are worked out.",
+        "checkHelp": "Says whether the forces balance at this radius. Time the fall first."
       },
       "responses": {
-        "resetAll": "Simulation reset to its initial state."
+        "started": "Stopwatch started.",
+        "stoppedPattern": "Stopwatch stopped at {{duration}} s. The speed is {{speed}} mm/s.",
+        "nothingTimed": "Stopwatch stopped. No time had passed.",
+        "released": "The drop is back at the top. The stopwatch is clear.",
+        "atStartLine": "The drop is at the start line.",
+        "atStopLine": "The drop is at the stop line.",
+        "landed": "The drop has landed on the bottom plate."
+      }
+    },
+    "suspend": {
+      "screenSummary": {
+        "playArea": "The play area shows a charged oil drop between two plates, its radius, weight and speed, and a list of the charges found.",
+        "controlArea": "The control area has the voltage, the sign of the top plate, an option to show forces, and a choice of the sign of the drop's charge.",
+        "interactionHint": "Adjust the voltage and the top plate until the speed of the drop is close to zero."
+      },
+      "currentDetailsPattern": "Drop {{number}} has a radius of {{radius}} µm. The voltage is {{voltage}} V and the top plate is {{topPlate}}. {{depth}} Its speed: {{speed}}. {{result}}",
+      "controls": {
+        "voltageHelp": "Sets the voltage between the plates.",
+        "topPlateHelp": "Reverses the electric field between the plates.",
+        "showForcesHelp": "Draws arrows for the weight minus buoyancy and for the electric force.",
+        "dropChargeHelp": "Your answer about the sign of the charge.",
+        "checkHelp": "Checks that the drop hovers and that you chose the right sign."
+      }
+    },
+    "quantization": {
+      "screenSummary": {
+        "playArea": "The play area shows a graph of the charges of the measured drops with evenly spaced lines, and a graph of the distance of each charge from its nearest line.",
+        "controlArea": "The control area has a button to measure drops, the spacing of the lines, a correction for small drops, and buttons to check the spacing and to test it on a new drop.",
+        "interactionHint": "Measure at least 10 drops, and look for the largest number of which every charge is a multiple."
+      },
+      "currentDetailsPattern": "Drops measured: {{count}}. The lines are {{spacing}} × 10⁻¹⁹ C apart. {{result}}",
+      "chargeListPattern": "Charges of the drops, in units of 10⁻¹⁹ C: {{charges}}.",
+      "noCharges": "No drops have been measured.",
+      "chargeWithErrorPattern": "{{charge}} ± {{uncertainty}}",
+      "controls": {
+        "measureHelp": "Times and suspends five more drops for you.",
+        "spacingHelp": "Sets the distance between the lines, in units of 10⁻¹⁹ C.",
+        "correctionHelp": "Allows for the weaker drag on drops that slip between air molecules.",
+        "checkHelp": "Compares all the charges with the lines. Measure at least 10 drops first.",
+        "testHelp": "Measures one more drop and compares it with the lines."
+      },
+      "responses": {
+        "measuredPattern": "New charges: {{charges}}. Drops measured: {{count}}."
       }
     }
   },
   "preferences": {
-    "title": "Simulation",
-    "exampleToggle": "Example Toggle"
+    "title": "Simulation"
   }
 }
